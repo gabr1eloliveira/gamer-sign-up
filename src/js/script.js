@@ -128,3 +128,13 @@ confirmaSenha.addEventListener("input", function(){
     }
 
 })
+
+//---------------
+// TERMOS ERROR
+//---------------
+
+const btnInicializar = document.querySelector(".btn-inicializar-conta");
+
+btnInicializar.addEventListener("click", () =>{
+    
+})
