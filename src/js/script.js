@@ -133,8 +133,14 @@ confirmaSenha.addEventListener("input", function(){
 // TERMOS ERROR
 //---------------
 
-const btnInicializar = document.querySelector(".btn-inicializar-conta");
+const form = document.querySelector("#formulario-cadastro");
+const termosInput = document.querySelector("#cadastro-form__termos");
+//const iconErroTermos = document.querySelector("#cadastro-form__icone-error-termos")
+//const erroTextTermos = document.querySelector("#cadastro-form__description-termos")
 
-btnInicializar.addEventListener("click", () =>{
-    
+form.addEventListener("submit", (event) =>{
+    if(!termosInput.checked){
+        event.preventDefault();
+        alert("Deu certo")
+    }
 })

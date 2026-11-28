@@ -113,13 +113,13 @@
     color: var(--cor-texto);
 }
 
-.formulario-cadastro{
+#formulario-cadastro{
     width: 100%;
     display: flex;
     flex-direction: column;
 }
 
-.formulario-cadastro label{
+#formulario-cadastro label{
     font-family: var(--normal);
     font-size: 0.8rem;
     color: var(--cor-texto);
@@ -128,7 +128,7 @@
     font-weight: bold;
 }
 
-.formulario-cadastro span{
+#formulario-cadastro span{
     font-family: var(--normal);
     font-size: 0.7rem;
     font-weight: bold;
