@@ -135,12 +135,21 @@ confirmaSenha.addEventListener("input", function(){
 
 const form = document.querySelector("#formulario-cadastro");
 const termosInput = document.querySelector("#cadastro-form__termos");
-//const iconErroTermos = document.querySelector("#cadastro-form__icone-error-termos")
-//const erroTextTermos = document.querySelector("#cadastro-form__description-termos")
+const termosInputStyle = document.querySelector(".cadastro-form__checkmark-termos")
+const iconErroTermos = document.querySelector("#cadastro-form__icone-error-termos")
+const erroTextTermos = document.querySelector("#cadastro-form__description-termos")
 
 form.addEventListener("submit", (event) =>{
     if(!termosInput.checked){
         event.preventDefault();
-        alert("Deu certo")
+        
+        iconErroTermos.classList.add("erro")
+        erroTextTermos.textContent = "Aceite os termos para continuar"
+        erroTextTermos.style.color = "var(--erro)"
+        termosInputStyle.classList.add("erro")
     }
 })
+
+//-----------------------
+// VERIFICAÇÃO FORMULARIO
+//

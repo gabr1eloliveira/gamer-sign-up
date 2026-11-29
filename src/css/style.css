@@ -400,3 +400,16 @@
     display: flex;
     width: 5%;
 }
+
+/*------------------*/
+/*INPUT TERMOS ERROR*/
+/*------------------*/
+
+.cadastro-form__checkmark-termos.erro{
+    border: 1px solid var(--erro);
+}
+
+#cadastro-form__icone-error-termos.erro{
+    display: flex;
+    width: 5%;
+}

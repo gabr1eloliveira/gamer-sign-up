@@ -21,7 +21,7 @@
     
     <main class="container">
         <section class="cadastro">
-            <div class="cadastro__conteudo">
+            <div class= "cadastro__conteudo">
                 <h1 class="cadastro-conteudo__titulo"><span>//</span>JUNTE-SE A NEXUS</h1>
                 <p class="cadastro-conteudo__subtitulo">INICIALIZE SUA IDENTIDADE NEONCORE</p>
                 <div class="linha-cadastro-conteudo"></div>
@@ -38,14 +38,14 @@
                     <form action="/cadastro" method="POST" id="formulario-cadastro" autocomplete="off">
 
                         <label for="username"><span>></span> USERNAME</label>
-                        <input type="text" name="username" id="cadastro-form__username" class="cadastro-form__input" required minlength="3" maxlength="20" placeholder="e.g. Vortex_07">
+                        <input type="text" name="username" id="cadastro-form__username" class="cadastro-form__input"  minlength="3" maxlength="20" placeholder="e.g. Vortex_07">
                         <div class="error-input">
                             <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-username">
                             <p class="cadastro-form__description" id="cadastro-form__description-username">3-20 caracteres: letras, números, _ ou -</p> <!--APARECE DEPOIS-->
                         </div>
 
                         <label for="email"><span>></span> EMAIL</label>
-                        <input type="email" name="email" id="cadastro-form__email" class="cadastro-form__input" required maxlength="100" autocomplete="email" placeholder="you@example.com">
+                        <input type="email" name="email" id="cadastro-form__email" class="cadastro-form__input"  maxlength="100" autocomplete="off" placeholder="you@example.com">
                         <div class="error-input">
                             <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-email">
                             <p class="cadastro-form__description" id="cadastro-form__description-email"></p> <!--APARECE DEPOIS-->
@@ -53,7 +53,7 @@
 
                         <label for="senha"><span>></span> SENHA</label>
                         <div class="cadastro-form__campo-senha">                            
-                            <input type="password" name="senha" id="cadastro-form__senha" class="cadastro-form__input" required minlength="8">
+                            <input type="password" name="senha" id="cadastro-form__senha" class="cadastro-form__input"  minlength="8">
                             <button class="btn-mostrar-senha">
                                 <img src="assets/images/icon-eye.svg" alt="Mostrar Senha">
                             </button>
@@ -73,7 +73,7 @@
 
                         <label for="confirma-senha"><span>></span> CONFIRMAR SENHA</label>
                         <div class="cadastro-form__campo-senha">                           
-                            <input type="password" name="confirma-senha " id="cadastro-form__confirma-senha" class="cadastro-form__input" required>
+                            <input type="password" name="confirma-senha " id="cadastro-form__confirma-senha" class="cadastro-form__input">
                             <button class="btn-mostrar-senha">
                                 <img src="assets/images/icon-eye.svg" alt="Mostrar Senha">
                             </button>
