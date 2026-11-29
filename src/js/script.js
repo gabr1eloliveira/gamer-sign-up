@@ -152,4 +152,8 @@ form.addEventListener("submit", (event) =>{
 
 //-----------------------
 // VERIFICAÇÃO FORMULARIO
-//
+//-----------------------
+
+form.addEventListener("submit",(event) =>{
+    
+})
