@@ -203,13 +203,13 @@
 }
 
 .cadastrar-form__aceite-termos input:checked + .cadastro-form__checkmark-termos {
-    background-color: #2563eb;
-    border-color: #2563eb;
+    background-color: var(--cor-contraste);
+    border-color: var(--cor-contraste);
 }
 
 .cadastrar-form__aceite-termos input:checked + .cadastro-form__checkmark-termos::after {
     content: "✓";
-    color: white;
+    color: var(--cor-texto-contraste);
     font-size: 14px;
 }
 
