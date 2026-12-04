@@ -6,7 +6,8 @@ const userName = document.querySelector("#cadastro-form__username");
 const erroTextUserName = document.querySelector("#cadastro-form__description-username");
 const iconErroUserName = document.querySelector("#cadastro-form__icone-error-username");
 
-userName.addEventListener("input", function(){
+userName.addEventListener("input", validaUsername)
+function validaUsername(){
 
     const valorUserName = userName.value ;
     const userInvalido = valorUserName.length < 3;
@@ -20,7 +21,9 @@ userName.addEventListener("input", function(){
         erroTextUserName.textContent = "3-20 caracteres: letras, números, _ ou -";
         erroTextUserName.style.color = ""
     }
-})
+    
+    return userInvalido
+};
 
 
 //---------------------------
@@ -31,10 +34,11 @@ const email = document.querySelector("#cadastro-form__email");
 const erroTextEmail = document.querySelector("#cadastro-form__description-email")
 const iconErroEmail = document.querySelector("#cadastro-form__icone-error-email")
 
-email.addEventListener("input", function(){
+email.addEventListener("input", validaEmail)
+function validaEmail(){
 
     const valorEmail = email.value;
-    const validaEmail = !validarEmail(valorEmail)
+    const validaEmail = !validarEmailRegex(valorEmail)
 
     iconErroEmail.classList.toggle("erro", validaEmail)
     email.classList.toggle("erro", validaEmail)
@@ -46,9 +50,9 @@ email.addEventListener("input", function(){
         erroTextEmail.textContent = ""
     }
 
-});
+};
 
-function validarEmail(email){
+function validarEmailRegex(email){
     const regexEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     return regexEmail.test(email)
@@ -65,7 +69,8 @@ const iconErroSenha = document.querySelector("#cadastro-form__icone-error-senha"
 const forcaSenha = document.querySelector(".forca-senha__nivel");
 const forcaSenhaStatus = document.querySelector(".cadastro-form__senha-forca-status")
 
-senha.addEventListener("input", function(){
+senha.addEventListener("input", validaSenha)
+function validaSenha(){
     const senhaValor = senha.value
     const senhaInvalida = senhaValor.length < 8
 
@@ -105,7 +110,9 @@ senha.addEventListener("input", function(){
         forcaSenhaStatus.textContent = "Muito Forte"
         forcaSenhaStatus.style.color = "var(--sucess)" 
     }
-})
+
+    return ponto >= 3
+};
 
 //CONFIRMAR SENHA
 
@@ -113,47 +120,65 @@ const confirmaSenha = document.querySelector("#cadastro-form__confirma-senha");
 const iconErroConfirmaSenha = document.querySelector("#cadastro-form__icone-error-confirma-senha")
 const erroTextConfirmaSenha = document.querySelector("#cadastro-form__description-confirma-senha")
 
-confirmaSenha.addEventListener("input", function(){
+confirmaSenha.addEventListener("input", validaConfirmaSenha)
+function validaConfirmaSenha(){
     
     const confirmaSenhaValor = confirmaSenha.value
-    const senhaNaoConsistente = confirmaSenhaValor != senha.value //Mesma variavel usado na função acima
+    const senhaConsistente = confirmaSenhaValor == senha.value //Mesma variavel usado na função acima
 
-    iconErroConfirmaSenha.classList.toggle("erro", senhaNaoConsistente)
-    confirmaSenha.classList.toggle("erro", senhaNaoConsistente)
-    if(senhaNaoConsistente){
+    iconErroConfirmaSenha.classList.toggle("erro", !senhaConsistente)
+    confirmaSenha.classList.toggle("erro", !senhaConsistente)
+    if(!senhaConsistente){
         erroTextConfirmaSenha.textContent = "As senhas não coincidem"
         erroTextConfirmaSenha.style.color = "var(--erro)"     
     }else{
         erroTextConfirmaSenha.textContent = ""
     }
 
-})
+    return senhaConsistente
+};
 
 //---------------
 // TERMOS ERROR
 //---------------
 
-const form = document.querySelector("#formulario-cadastro");
 const termosInput = document.querySelector("#cadastro-form__termos");
 const termosInputStyle = document.querySelector(".cadastro-form__checkmark-termos")
 const iconErroTermos = document.querySelector("#cadastro-form__icone-error-termos")
 const erroTextTermos = document.querySelector("#cadastro-form__description-termos")
 
-form.addEventListener("submit", (event) =>{
+function validaTermos(){ 
     if(!termosInput.checked){
-        event.preventDefault();
-        
         iconErroTermos.classList.add("erro")
         erroTextTermos.textContent = "Aceite os termos para continuar"
         erroTextTermos.style.color = "var(--erro)"
         termosInputStyle.classList.add("erro")
+    }else{
+        iconErroTermos.classList.remove("erro")
+        termosInputStyle.classList.remove("erro")
+        erroTextTermos.textContent = ""
     }
-})
+};
 
 //-----------------------
 // VERIFICAÇÃO FORMULARIO
 //-----------------------
 
+const form = document.querySelector("#formulario-cadastro");
+
 form.addEventListener("submit",(event) =>{
-    
+    const userValido = !validaUsername()
+    const emailValido = validarEmailRegex(email.value)
+    const senhaValida = validaSenha()
+    const senhaConfirmadaValida = validaConfirmaSenha()
+    const termosValido = termosInput.checked 
+
+    if(!userValido || !emailValido || !senhaValida || !senhaConfirmadaValida || !termosValido){
+        event.preventDefault()
+        if(!termosValido){
+            validaTermos()
+        }else{
+            validaTermos()
+        }
+    }
 })

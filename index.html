@@ -38,14 +38,14 @@
                     <form action="/cadastro" method="POST" id="formulario-cadastro" autocomplete="off">
 
                         <label for="username"><span>></span> USERNAME</label>
-                        <input type="text" name="username" id="cadastro-form__username" class="cadastro-form__input"  minlength="3" maxlength="20" placeholder="e.g. Vortex_07">
+                        <input type="text" name="username" id="cadastro-form__username" class="cadastro-form__input"  maxlength="20" placeholder="e.g. Vortex_07">
                         <div class="error-input">
                             <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-username">
                             <p class="cadastro-form__description" id="cadastro-form__description-username">3-20 caracteres: letras, números, _ ou -</p> <!--APARECE DEPOIS-->
                         </div>
 
                         <label for="email"><span>></span> EMAIL</label>
-                        <input type="email" name="email" id="cadastro-form__email" class="cadastro-form__input"  maxlength="100" autocomplete="off" placeholder="you@example.com">
+                        <input type="text" name="email" id="cadastro-form__email" class="cadastro-form__input"  maxlength="100" autocomplete="off" placeholder="you@example.com">
                         <div class="error-input">
                             <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-email">
                             <p class="cadastro-form__description" id="cadastro-form__description-email"></p> <!--APARECE DEPOIS-->
@@ -53,7 +53,7 @@
 
                         <label for="senha"><span>></span> SENHA</label>
                         <div class="cadastro-form__campo-senha">                            
-                            <input type="password" name="senha" id="cadastro-form__senha" class="cadastro-form__input"  minlength="8">
+                            <input type="password" name="senha" id="cadastro-form__senha" class="cadastro-form__input"  >
                             <button class="btn-mostrar-senha">
                                 <img src="assets/images/icon-eye.svg" alt="Mostrar Senha">
                             </button>
@@ -102,6 +102,6 @@
         </section>
     </main>
 
-    <script src="src/js/script.js"></script>
+    <script src="src/js/formulario-verification.js"></script>
 </body>
 </html>
