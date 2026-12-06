@@ -73,6 +73,7 @@ senha.addEventListener("input", validaSenha)
 function validaSenha(){
     const senhaValor = senha.value
     const senhaInvalida = senhaValor.length < 8
+    let ponto = 0 
 
     iconErroSenha.classList.toggle("erro", senhaInvalida)
     senha.classList.toggle("erro", senhaInvalida)
@@ -85,9 +86,9 @@ function validaSenha(){
 
     //FORÇA SENHA
 
-    let ponto = 0
     if(senhaValor.length >= 8) ponto++;
-    if(/[a-z]/.test(senhaValor) && /[A-Z]/.test(senhaValor))ponto++;
+    if(/[a-z]/.test(senhaValor))ponto++;  
+    if(/[A-Z]/.test(senhaValor))ponto++;
     if(/[0-9]/.test(senhaValor))ponto++;
     if(/[^a-zA-Z0-9]/.test(senhaValor))ponto++
 
@@ -182,3 +183,4 @@ form.addEventListener("submit",(event) =>{
         }
     }
 })
+
