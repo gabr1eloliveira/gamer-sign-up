@@ -5,15 +5,17 @@
 const userName = document.querySelector("#cadastro-form__username");
 const erroTextUserName = document.querySelector("#cadastro-form__description-username");
 const iconErroUserName = document.querySelector("#cadastro-form__icone-error-username");
+const iconSucessUserName = document.querySelector("#cadastro-form__icone-sucess-username")
 
 userName.addEventListener("input", validaUsername)
 function validaUsername(){
 
     const valorUserName = userName.value ;
-    const userInvalido = valorUserName.length < 3;
+    const userInvalido = valorUserName.length < 3 
     
     iconErroUserName.classList.toggle("error", userInvalido)
     userName.classList.toggle("error", userInvalido)
+    iconSucessUserName.classList.toggle("sucess", !userInvalido)
     if(userInvalido){
         erroTextUserName.textContent = "Use pelo menos 3 caracteres"
         erroTextUserName.style.color = "var(--erro)"
@@ -33,6 +35,7 @@ function validaUsername(){
 const email = document.querySelector("#cadastro-form__email");
 const erroTextEmail = document.querySelector("#cadastro-form__description-email")
 const iconErroEmail = document.querySelector("#cadastro-form__icone-error-email")
+const iconSucessEmail = document.querySelector("#cadastro-form__icone-sucess-email")
 
 email.addEventListener("input", validaEmail)
 function validaEmail(){
@@ -42,6 +45,7 @@ function validaEmail(){
 
     iconErroEmail.classList.toggle("erro", validaEmail)
     email.classList.toggle("erro", validaEmail)
+    iconSucessEmail.classList.toggle("sucess", !validaEmail)
 
     if(validaEmail){
         erroTextEmail.textContent = "Entre com um email válido, como you@example.com"
@@ -68,6 +72,7 @@ const erroTextSenha = document.querySelector("#cadastro-form__description-senha"
 const iconErroSenha = document.querySelector("#cadastro-form__icone-error-senha");
 const forcaSenha = document.querySelector(".forca-senha__nivel");
 const forcaSenhaStatus = document.querySelector(".cadastro-form__senha-forca-status")
+const iconSucessSenha = document.querySelector("#cadastro-form__icone-sucess-senha")
 
 senha.addEventListener("input", validaSenha)
 function validaSenha(){
@@ -76,7 +81,6 @@ function validaSenha(){
     let ponto = 0 
 
     iconErroSenha.classList.toggle("erro", senhaInvalida)
-    senha.classList.toggle("erro", senhaInvalida)
 
     if(senhaInvalida){
         erroTextSenha.style.color = "var(--erro)"
@@ -87,29 +91,34 @@ function validaSenha(){
     //FORÇA SENHA
 
     if(senhaValor.length >= 8) ponto++;
-    if(/[a-z]/.test(senhaValor))ponto++;  
-    if(/[A-Z]/.test(senhaValor))ponto++;
+    if(/[a-z]/.test(senhaValor) && /[A-Z]/.test(senhaValor))ponto++;
     if(/[0-9]/.test(senhaValor))ponto++;
     if(/[^a-zA-Z0-9]/.test(senhaValor))ponto++
 
     forcaSenha.classList.remove("fraco", "medio", "forte", "muito-forte")
+    iconSucessSenha.classList.remove("sucess")
+    senha.classList.remove("erro")
 
-    if(ponto <= 1){
+    if(ponto <= 1 || senhaInvalida){
         forcaSenha.classList.add("fraco")  
         forcaSenhaStatus.textContent = "Fraco"
-        forcaSenhaStatus.style.color = "var(--erro)"   
-    }else if (ponto <= 2){
+        forcaSenhaStatus.style.color = "var(--erro)"  
+        senha.classList.add("erro") 
+    }else if (ponto <= 2 || senhaInvalida){
         forcaSenha.classList.add("medio")
         forcaSenhaStatus.textContent = "Medio"
         forcaSenhaStatus.style.color = "var(--fair)"  
-    }else if (ponto <= 3){
+        senha.classList.add("erro")
+    }else if (ponto <= 3 ){
         forcaSenha.classList.add("forte")
         forcaSenhaStatus.textContent = "Forte"
-        forcaSenhaStatus.style.color = "var(--sucess)"  
+        forcaSenhaStatus.style.color = "var(--sucess)" 
+        iconSucessSenha.classList.add("sucess")
     }else{
         forcaSenha.classList.add("muito-forte")
         forcaSenhaStatus.textContent = "Muito Forte"
         forcaSenhaStatus.style.color = "var(--sucess)" 
+        iconSucessSenha.classList.add("sucess")
     }
 
     return ponto >= 3
@@ -120,6 +129,7 @@ function validaSenha(){
 const confirmaSenha = document.querySelector("#cadastro-form__confirma-senha");
 const iconErroConfirmaSenha = document.querySelector("#cadastro-form__icone-error-confirma-senha")
 const erroTextConfirmaSenha = document.querySelector("#cadastro-form__description-confirma-senha")
+const iconSucessConfirmaSenha = document.querySelector("#cadastro-form__icone-sucess-confirma-senha")
 
 confirmaSenha.addEventListener("input", validaConfirmaSenha)
 function validaConfirmaSenha(){
@@ -129,6 +139,7 @@ function validaConfirmaSenha(){
 
     iconErroConfirmaSenha.classList.toggle("erro", !senhaConsistente)
     confirmaSenha.classList.toggle("erro", !senhaConsistente)
+    iconSucessConfirmaSenha.classList.toggle("sucess", senhaConsistente)
     if(!senhaConsistente){
         erroTextConfirmaSenha.textContent = "As senhas não coincidem"
         erroTextConfirmaSenha.style.color = "var(--erro)"     

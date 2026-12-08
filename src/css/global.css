@@ -17,6 +17,15 @@ body{
     gap: 7px;
 }
 
+.sucess-input{
+    width: 100%;
+    position: relative;
+}
+
+.cadastro-form__icone-sucess{
+    display: none;
+}
+
 .cadastro-form__icone-error{
     display: none;
 }

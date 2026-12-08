@@ -364,7 +364,21 @@
     width: 5%;
 }
 
+/*--------------------*/
+/*INPUT USERNAME SUCESS*/
+/*--------------------*/
+
+#cadastro-form__icone-sucess-username.sucess{
+    display: block;
+    width: 18px;
+    position: absolute;
+    right: 12px;
+    bottom: 08px;
+}
+
+/*-----------------*/
 /*INPUT EMAIL ERROR*/
+/*-----------------*/
 
 #cadastro-form__email.erro{
     border: 2px solid var(--erro);
@@ -373,6 +387,18 @@
 #cadastro-form__icone-error-email.erro{
     display: flex;
     width: 5%;
+}
+
+/*-----------------*/
+/*INPUT EMAIL SUCESS*/
+/*-----------------*/
+
+#cadastro-form__icone-sucess-email.sucess{
+    display: block;
+    width: 18px;
+    position: absolute;
+    right: 12px;
+    bottom: 08px;
 }
 
 /*-----------------*/
@@ -388,6 +414,18 @@
     width: 5%;
 }
 
+/*-----------------*/
+/*INPUT SENHA SUCESS*/
+/*-----------------*/
+
+#cadastro-form__icone-sucess-senha.sucess{
+    display: block;
+    width: 18px;
+    position: absolute;
+    right: 36px;
+    bottom: 08px;
+}
+
 /*--------------------------*/
 /*INPUT CONFIRMA SENHA ERROR*/
 /*--------------------------*/
@@ -399,6 +437,18 @@
 #cadastro-form__icone-error-confirma-senha.erro{
     display: flex;
     width: 5%;
+}
+
+/*--------------------------*/
+/*INPUT CONFIRMA SENHA SUCESS*/
+/*--------------------------*/
+
+#cadastro-form__icone-sucess-confirma-senha.sucess{
+    display: block;
+    width: 18px;
+    position: absolute;
+    right: 36px;
+    bottom: 08px;
 }
 
 /*------------------*/
