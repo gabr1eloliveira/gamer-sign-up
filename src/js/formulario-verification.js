@@ -177,6 +177,7 @@ function validaTermos(){
 //-----------------------
 
 const form = document.querySelector("#formulario-cadastro");
+const formStyle = document.querySelector(".cadastro__form")
 
 form.addEventListener("submit",(event) =>{
     const userValido = !validaUsername()
@@ -192,6 +193,15 @@ form.addEventListener("submit",(event) =>{
         }else{
             validaTermos()
         }
+    }else{
+        event.preventDefault()
+        formStyle.innerHTML = 
+        `<div class= 'sucess-form'>
+            <img src="assets/images/icon-hex-check.svg" alt="Icone de Formulario Concluido">
+            <h2><span>//</span> Aperto de mão concluído</h2>
+            <p>Configurado pelo operador ${userName.value}, sua conta está pronta.</p>
+            <button>Continuar para o login</button>
+        </div>`
     }
 })
 
