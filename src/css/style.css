@@ -21,6 +21,11 @@
     font-family: var(--normal);
 }
 
+.staps-sing-up.sucess{
+    color: var(--sucess);
+    font-weight: bold;
+}
+
 /*-----------------------*/
 /*       MAIN            */
 /*-----------------------*/
@@ -67,7 +72,7 @@
 }
 
 .operador-id__name{
-    color: var(--cor-texto);
+    color: white;
     font-family: var(--normal);
     font-size: 0.8rem;
 }
@@ -495,7 +500,7 @@
     font-size: 2rem;
 }
 
-.sucess-form h2 span{
+.sucess-form span{
     color: var(--cor-contraste);
 }
 

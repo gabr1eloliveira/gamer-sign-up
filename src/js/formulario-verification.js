@@ -6,6 +6,7 @@ const userName = document.querySelector("#cadastro-form__username");
 const erroTextUserName = document.querySelector("#cadastro-form__description-username");
 const iconErroUserName = document.querySelector("#cadastro-form__icone-error-username");
 const iconSucessUserName = document.querySelector("#cadastro-form__icone-sucess-username")
+const idOperadorName = document.querySelector(".operador-id__name");
 
 userName.addEventListener("input", validaUsername)
 function validaUsername(){
@@ -19,9 +20,11 @@ function validaUsername(){
     if(userInvalido){
         erroTextUserName.textContent = "Use pelo menos 3 caracteres"
         erroTextUserName.style.color = "var(--erro)"
+        idOperadorName.textContent = "NÃO ATRIBUIDO"
     }else{
         erroTextUserName.textContent = "3-20 caracteres: letras, números, _ ou -";
         erroTextUserName.style.color = ""
+        idOperadorName.textContent = `${userName.value}`
     }
     
     return userInvalido
@@ -178,6 +181,7 @@ function validaTermos(){
 
 const form = document.querySelector("#formulario-cadastro");
 const formStyle = document.querySelector(".cadastro__form")
+const contadorFormInput = document.querySelector(".staps-sing-up");
 
 form.addEventListener("submit",(event) =>{
     const userValido = !validaUsername()
@@ -185,7 +189,6 @@ form.addEventListener("submit",(event) =>{
     const senhaValida = validaSenha()
     const senhaConfirmadaValida = validaConfirmaSenha()
     const termosValido = termosInput.checked 
-
     if(!userValido || !emailValido || !senhaValida || !senhaConfirmadaValida || !termosValido){
         event.preventDefault()
         if(!termosValido){
@@ -199,9 +202,30 @@ form.addEventListener("submit",(event) =>{
         `<div class= 'sucess-form'>
             <img src="assets/images/icon-hex-check.svg" alt="Icone de Formulario Concluido">
             <h2><span>//</span> Aperto de mão concluído</h2>
-            <p>Configurado pelo operador ${userName.value}, sua conta está pronta.</p>
+            <p>Configurado pelo operador <span>${userName.value}</span>, sua conta está pronta.</p>
             <button>Continuar para o login</button>
         </div>`
+        contadorFormInput.classList.add("sucess")
+        contadorFormInput.innerHTML = `CONFIGURADO`
     }
 })
 
+//-----------------------
+//    CONTADOR INPUTS
+//-----------------------
+form.addEventListener("input", () =>{
+    const userValido = !validaUsername()
+    const emailValido = validarEmailRegex(email.value)
+    const senhaValida = validaSenha()
+    const senhaConfirmadaValida = validaConfirmaSenha()
+    const termosValido = termosInput.checked 
+    let contador = 0
+
+    if(userValido)contador++;
+    if(emailValido)contador++;
+    if(senhaValida)contador++;
+    if(senhaConfirmadaValida)contador++;
+    if(termosValido)contador++;
+
+    contadorFormInput.textContent = `${contador}/5 READY`
+})
