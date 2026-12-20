@@ -21,6 +21,7 @@
     
     <main class="container">
         <section class="cadastro">
+            <img src="assets/images/pattern-backdrop.svg" alt="Imagem de efeito de fundo" class="img-fundo-cadastro">
             <div class= "cadastro__conteudo">
                 <h1 class="cadastro-conteudo__titulo"><span>//</span>JUNTE-SE A NEXUS</h1>
                 <p class="cadastro-conteudo__subtitulo">INICIALIZE SUA IDENTIDADE NEONCORE</p>
@@ -29,54 +30,55 @@
                     <p class="operador__id">ID DO OPERADOR</p>
                     <p class="operador-id__name">NÃO ATRIBUIDO</p>
                 </div>
-                <div class="cadastro__form">
-                    <div class="cadastro-form__new-operator">
-                        <p class="new-operator">NOVO OPERADOR</p>
-                        <p class="new-operator__all-required">ALL REQUIRED</p>                    
+            </div>
+            <div class="cadastro__form">
+                <div class="cadastro-form__new-operator">
+                    <p class="new-operator">NOVO OPERADOR</p>
+                    <p class="new-operator__all-required">ALL REQUIRED</p>                    
+                </div>
+                <div class="linha-cadastro-conteudo"></div>
+                <form action="/cadastro" method="POST" id="formulario-cadastro" autocomplete="off">
+
+                    <label for="username"><span>></span> USERNAME</label>
+                    <input type="text" name="username" id="cadastro-form__username" class="cadastro-form__input"  maxlength="20" placeholder="e.g. Vortex_07">
+                    <div class="sucess-input">
+                        <img src="assets/images/icon-tick-20.svg" alt="" class="cadastro-form__icone-sucess" id="cadastro-form__icone-sucess-username">
                     </div>
-                    <div class="linha-cadastro-conteudo"></div>
-                    <form action="/cadastro" method="POST" id="formulario-cadastro" autocomplete="off">
+                    <div class="error-input">
+                        <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-username">
+                        <p class="cadastro-form__description" id="cadastro-form__description-username">3-20 caracteres: letras, números, _ ou -</p> <!--APARECE DEPOIS-->
+                    </div>
 
-                        <label for="username"><span>></span> USERNAME</label>
-                        <input type="text" name="username" id="cadastro-form__username" class="cadastro-form__input"  maxlength="20" placeholder="e.g. Vortex_07">
+                    <label for="email"><span>></span> EMAIL</label>
+                    <input type="text" name="email" id="cadastro-form__email" class="cadastro-form__input"  maxlength="100" autocomplete="off" placeholder="you@example.com">
+                    <div class="sucess-input">
+                        <img src="assets/images/icon-tick-20.svg" alt="" class="cadastro-form__icone-sucess" id="cadastro-form__icone-sucess-email">
+                    </div>
+                    <div class="error-input">
+                        <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-email">
+                        <p class="cadastro-form__description" id="cadastro-form__description-email"></p> <!--APARECE DEPOIS-->
+                    </div>
+
+                    <label for="senha"><span>></span> SENHA</label>
+                    <div class="cadastro-form__campo-senha">                            
+                        <input type="password" name="senha" id="cadastro-form__senha" class="cadastro-form__input"  >
                         <div class="sucess-input">
-                            <img src="assets/images/icon-tick-20.svg" alt="" class="cadastro-form__icone-sucess" id="cadastro-form__icone-sucess-username">
+                            <img src="assets/images/icon-tick-20.svg" alt="" class="cadastro-form__icone-sucess" id="cadastro-form__icone-sucess-senha">
                         </div>
-                        <div class="error-input">
-                            <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-username">
-                            <p class="cadastro-form__description" id="cadastro-form__description-username">3-20 caracteres: letras, números, _ ou -</p> <!--APARECE DEPOIS-->
-                        </div>
-
-                        <label for="email"><span>></span> EMAIL</label>
-                        <input type="text" name="email" id="cadastro-form__email" class="cadastro-form__input"  maxlength="100" autocomplete="off" placeholder="you@example.com">
-                        <div class="sucess-input">
-                            <img src="assets/images/icon-tick-20.svg" alt="" class="cadastro-form__icone-sucess" id="cadastro-form__icone-sucess-email">
-                        </div>
-                        <div class="error-input">
-                            <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-email">
-                            <p class="cadastro-form__description" id="cadastro-form__description-email"></p> <!--APARECE DEPOIS-->
-                        </div>
-
-                        <label for="senha"><span>></span> SENHA</label>
-                        <div class="cadastro-form__campo-senha">                            
-                            <input type="password" name="senha" id="cadastro-form__senha" class="cadastro-form__input"  >
-                            <div class="sucess-input">
-                                <img src="assets/images/icon-tick-20.svg" alt="" class="cadastro-form__icone-sucess" id="cadastro-form__icone-sucess-senha">
+                        <button class="btn-mostrar-senha">
+                            <img src="assets/images/icon-eye.svg" alt="Mostrar Senha">
+                        </button>
+                        <div class="cadastro-form__forca-senha">
+                            <span class="forca-senha__nivel"></span>
+                        </div>  
+                        <div class="cadastro-form__senha-description">
+                            <div class="error-input">
+                                <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-senha">
+                                <p class="cadastro-form__description" id="cadastro-form__description-senha" >Pelo menos 8 caracterers</p> <!--MUDA DE COR DEPOIS-->
                             </div>
-                            <button class="btn-mostrar-senha">
-                                <img src="assets/images/icon-eye.svg" alt="Mostrar Senha">
-                            </button>
-                            <div class="cadastro-form__forca-senha">
-                                <span class="forca-senha__nivel"></span>
-                            </div>  
-                            <div class="cadastro-form__senha-description">
-                                <div class="error-input">
-                                    <img src="assets/images/icon-alert.svg" alt="Icone de Erro" class="cadastro-form__icone-error" id="cadastro-form__icone-error-senha">
-                                    <p class="cadastro-form__description" id="cadastro-form__description-senha" >Pelo menos 8 caracterers</p> <!--MUDA DE COR DEPOIS-->
-                                </div>
-                                <p class="cadastro-form__senha-forca-status"></p>                               
-                            </div>                        
-                        </div>
+                            <p class="cadastro-form__senha-forca-status"></p>                               
+                        </div>                        
+                    </div>
                         
                         
 
@@ -110,7 +112,6 @@
                         <p class="cadastrar-form__already-login">Já e um operador? <a href="#" target="_blank">Log in</a></p>
                     </form>
                 </div>
-            </div>
         </section>
     </main>
 

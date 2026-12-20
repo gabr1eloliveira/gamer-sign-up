@@ -36,6 +36,10 @@
     padding: 25px;
 }
 
+.img-fundo-cadastro{
+    display: none;
+}
+
 .cadastro__conteudo{
     width: 100%;
 }
@@ -520,4 +524,47 @@
     border: none;
     margin: 10px 0px 10px 0px;
     cursor: pointer;
+}
+
+/*------------------*/
+/*    MEDIA QUERY   */
+/*------------------*/
+
+@media (min-width: 768px) {
+
+    .cadastro{
+        display: flex;
+        gap: 60px;
+        justify-content: center;
+    }
+
+    .img-fundo-cadastro{
+        display: block;
+        position: absolute;
+        z-index: -1;
+        left: 65%;
+        top: 0;
+        width: 50%;
+    }
+
+    .cadastro__conteudo{
+        width: 50%;
+    }
+
+    .cadastro__form{
+        display: flex;
+        width: 25%;
+        height: 100%;
+        flex-direction: column;
+        align-items: center;
+    }
+    
+    .cadastro-form__new-operator{
+        width: 100%;
+    }
+
+    .sucess-form{
+        height: 100%;
+    }
+
 }
